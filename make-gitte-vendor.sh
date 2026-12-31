@@ -3,7 +3,7 @@
 # Usage: ./make-gitte-vendor.sh [version] [output_directory]
 set -euo pipefail
 
-version="${1:-0.11.1}"
+version="${1:-0.12.0}"
 output="${2:-$PWD}"
 mkdir -p -- "$output"
 output="$(cd "$output" && pwd -P)"

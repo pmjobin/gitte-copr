@@ -7,8 +7,8 @@
 # Do not mix vendor archives across versions.
 
 Name:           gitte
-Version:        0.11.1
-Release:        5%{?dist}
+Version:        0.12.0
+Release:        1%{?dist}
 Summary:        Native Git client for GNOME
 
 # Upstream license; review the generated Cargo license summary after the
@@ -35,7 +35,8 @@ BuildRequires:  glib2-devel
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  pkgconfig(graphene-1.0)
-BuildRequires:  pkgconfig(libgit2)
+# The locked libgit2-sys 0.19 only supports the libgit2 2.0 series.
+BuildRequires:  (pkgconfig(libgit2) >= 2.0.0 with pkgconfig(libgit2) < 2.1.0)
 BuildRequires:  pkgconfig(openssl)
 
 Requires:       git-core
@@ -70,7 +71,7 @@ cat cargo-vendor-config.toml >> .cargo/config.toml
 
 %build
 export CARGO_NET_OFFLINE=true
-export LIBGIT2_SYS_USE_PKG_CONFIG=1
+export LIBGIT2_NO_VENDOR=1
 export RUSTFLAGS="%{build_rustflags}"
 
 # Verify that the pinned lockfile and vendored sources resolve offline.
@@ -111,6 +112,10 @@ glib-compile-schemas --strict --dry-run \
 %{_datadir}/icons/hicolor/symbolic/apps/de.wwwtech.gitte-symbolic.svg
 
 %changelog
+* Thu Dec 31 2026 COPR maintainer - 0.12.0-1
+- Update to Gitte 0.12.0
+- Require system libgit2 2.0 for the updated Rust bindings
+
 * Tue Nov 03 2026 COPR maintainer - 0.11.1-5
 - Avoid expansion of Cargo RPM macro inside a shell comment
 - Fix stray argument passed to Cargo during the build phase
